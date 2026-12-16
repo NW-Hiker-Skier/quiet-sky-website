@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+$robots
+<title>$title</title>
+<meta name="description" content="$short">
+<link rel="canonical" href="https://getquietsky.app/press">
+<meta property="og:type" content="website">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$short">
+<meta property="og:url" content="https://getquietsky.app/press">
+<meta property="og:image" content="https://getquietsky.app/$social">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$social_alt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://getquietsky.app/$social">
+<meta name="twitter:image:alt" content="$social_alt">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles-bold.css">
+<link rel="stylesheet" href="platform-update.css">
+<link rel="stylesheet" href="press.css">
+<script defer src="press.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to press kit</a>
+$masthead
+<main id="main" tabindex="-1">
+<header class="horizon">
+  <div class="wrap intro">
+    <div>
+$notice
+      <h1>Quiet Sky press kit</h1>
+      <p class="promise">Beautiful weather. Real privacy.</p>
+      <p id="short">$short</p>
+      <div class="actions">
+        <a class="btn btn-primary" download href="$archive"><svg width="19" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download press kit (ZIP, $size MB)</a>
+        <a class="btn outline" href="#images">View screenshots</a>
+      </div>
+      <p class="inquiry">Press inquiries <a href="$mail">$email</a></p>
+    </div>
+    <nav class="wrap contents" aria-label="Press kit sections">
+      <a href="#privacy">Privacy</a><a href="#facts">Facts</a><a href="#features">Story ideas</a><a href="#images">Images</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="pair">$pair</div>
+  </div>
+</header>
+<section id="privacy" class="wrap block">
+  <h2>Why Quiet Sky is different</h2>
+  <p class="principle">The forecast is yours. You are nobody’s product.</p>
+  <p>Home. Work. The trail you hike on Saturdays. The places you check can tell a story about your life. Quiet Sky doesn’t build a profile of you. It doesn’t sell your location or share it with advertisers or data brokers.</p>
+  <p>Check the forecast, then tap the shield. Open a privacy receipt to see which weather provider handled the request and how precise the location was.</p>
+  <details><summary>How we protect your privacy</summary>
+    <p>Choose a place or use your device’s location. Quiet Sky asks for the forecast on your behalf. The weather provider gets coordinates at the precision you choose and sees Quiet Sky’s IP address. Your IP address and device identifiers stay out of the request.</p>
+    <p>The network needs your IP address to return the forecast. Quiet Sky doesn’t log it or keep a history of forecasts linked to you. Infrastructure providers such as Cloudflare may retain operational records to run and secure the service. See the <a href="/Privacy#s7">retention details</a>.</p>
+    <p>Receipts stay on your device for about seven days. They show the app’s account of each request. The public code covers the privacy core.</p>
+  </details>
+  <div class="links"><a href="#iphone-privacy">See the Privacy Dashboard</a><a href="/Story">Read the story</a><a href="/Privacy">Privacy policy</a><a href="https://github.com/NW-Hiker-Skier/quietsky-privacy-proxy">Public privacy core ↗</a></div>
+</section>
+<section class="wrap block" id="facts">
+  <h2>Quiet Sky at a glance</h2>
+  $platforms
+  <p class="plans">$plans</p>
+  <details id="about"><summary>Descriptions for publication</summary>
+    <p>$short</p><button hidden data-copy="short">Copy short description</button>
+    <p id="full">$full</p><button hidden data-copy="full">Copy full description</button>
+  </details>
+</section>
+<section id="features" class="wash">
+  <div class="wrap block">
+    <h2>Three stories to try</h2>
+    <div class="grid stories">
+      <article>$widget
+        <h3>Weather at a glance</h3>
+        <p>Place Rain and Sunset Quality side by side. Can you plan an evening walk without opening the app?</p>
+        <a href="#widget-sunset">View Android widgets</a>
+      </article>
+      <article>$sunset
+        <h3>Worth a sunset walk?</h3>
+        <p>Check tonight’s sunset rating and time, then compare the prediction with a photo of the sky.</p>
+        <a href="#iphone-sunset">View the sunset forecast</a>
+      </article>
+      <article>$receipt
+        <h3>What does the provider see?</h3>
+        <p>Open a receipt, lower location precision and request a fresh forecast for the same place. Compare the two receipts.</p>
+        <a href="#android-privacy">View the Privacy Dashboard</a>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="images" class="wash">
+  <div class="wrap block">
+    <h2>Screenshots and brand assets</h2>
+    <p>$usage</p>
+    <div id="all">$gallery</div>
+    <a class="btn btn-primary" download href="$archive">Download press kit (ZIP, $size MB)</a>
+  </div>
+</section>
+<section class="wrap block" id="contact">
+  <h2>Press inquiries</h2>
+  <a href="$mail">$email</a>
+  <p>For an interview or review access, include your platform and deadline. There’s no obligation to publish, leave a review or link back.</p>
+</section>
+</main>
+$footer
+</body>
+</html>
