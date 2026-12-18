@@ -46,9 +46,10 @@ So: **edit → commit → push to `main` → live in ~1 minute.** Nothing manual
 
 - Normal content/asset edits: edit files, `git commit`, `git push origin main`. Auto-deploys.
 - Replacing app screen captures: keep the stable filenames in `assets/` (see README).
-- **Legal pages (Privacy.html / Terms.html):** these must stay verbatim-synced to the
-  canonical `quietsky-privacy` repo (live public privacy policy + terms). Do not hand-edit
-  legal prose here; update canonical first, then re-sync this site.
+- **Privacy policy** — Publish approved changes in `Privacy.html` and keep the matching
+  disclosure in `quietsky/docs/PRIVACY.md` in sync. The legacy `quietsky-privacy` repository
+  links to [the public policy](https://getquietsky.app/Privacy). Verify the live page after deployment.
+- **Terms** — Change `Terms.html` only when a Terms revision is approved.
 
 ## Rollback
 

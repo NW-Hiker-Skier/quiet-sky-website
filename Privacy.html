@@ -29,7 +29,7 @@
     <h1>Privacy Policy</h1>
     <p class="qs-lede">No accounts. No analytics SDKs in the mobile applications. No behavioral trackers. No server that stores anything about you. This policy is long because the alternative is vague&nbsp;— and vague privacy policies are how apps lie.</p>
     <div class="qs-meta">
-      <span><strong>Last updated</strong> December 14, 2026</span>
+      <span><strong>Last updated</strong> December 17, 2026</span>
       <span><strong>App</strong> Quiet Sky (Android: <code>app.getquietsky.android</code>; iPhone: <code>app.getquietsky.ios</code>)</span>
       <span><strong>Publisher</strong> Quiet Sky LLC, Spokane, WA, USA</span>
       <span><strong>Contact</strong> <a href="mailto:support@getquietsky.app">support@getquietsky.app</a></span>
@@ -38,7 +38,7 @@
 
     <div class="qs-callout">
       <h2 class="qs-callout-title">The one-paragraph version</h2>
-      <p>Quiet Sky's mobile applications have no user accounts, no analytics SDKs, no crash-reporting SDKs, no advertising IDs, no third-party trackers, and no server-side database of records tied to you. The app talks to weather, air-quality, sunset-quality, build-status, severe-alert, and geocoding APIs through a proxy we operate on Cloudflare Workers. Android versions with forecast fallback can reach the same service through Fastly when the direct connection fails (see Section&nbsp;2). The proxy forwards the minimum route data needed for each request and does not log requests to durable storage. Quiet Sky uses precise location when you allow it, because accurate forecasts and nowcasts need it. The weather providers receive the coordinates needed to compute your forecast, but never anything that identifies you. The proxy strips your IP, device, and identity before the request reaches any provider (see Section&nbsp;2). Upstream APIs receive the Worker's IP, not yours. Your saved locations and recent request receipts live only on your device. You can lower forecast location precision in Settings. We have no account system and no way to identify you, and <strong>we do not sell or share your personal information</strong>. The base map is served first-party from our own Cloudflare storage, and radar imagery is routed through the proxy as well, so map and radar traffic does not expose your IP or identity to a third-party map provider (see Section&nbsp;3).</p>
+      <p>Quiet Sky's mobile applications have no user accounts, no analytics SDKs, no crash-reporting SDKs, no advertising IDs, no third-party trackers, and no server-side database of records tied to you. The app talks to weather, air-quality, sunset-quality, build-status, severe-alert, and geocoding APIs through a proxy we operate on Cloudflare Workers. On supported app versions, Quiet Sky can use Fastly as a backup connection for weather and map requests (see Section&nbsp;2). The proxy forwards the minimum route data needed for each request and does not log requests to durable storage. Quiet Sky uses precise location when you allow it, because accurate forecasts and nowcasts need it. The weather providers receive the coordinates needed to compute your forecast, but never anything that identifies you. The proxy strips your IP, device, and identity before the request reaches any provider (see Section&nbsp;2). Upstream APIs receive the Worker's IP, not yours. Your saved locations and recent request receipts live only on your device. You can lower forecast location precision in Settings. We have no account system and no way to identify you, and <strong>we do not sell or share your personal information</strong>. The base map is served first-party from our own Cloudflare storage, and radar imagery is routed through the proxy as well, so map and radar traffic does not expose your IP or identity to a third-party map provider (see Section&nbsp;3).</p>
     </div>
 
     <h2 id="s1">1. What data the app collects on your device</h2>
@@ -60,7 +60,9 @@
 
     <h2 id="s2">2. What data we collect on our server</h2>
     <p>We operate a Cloudflare Worker at <code>api.getquietsky.app</code> that the app uses as a proxy between your device and upstream weather APIs. The proxy exists for three concrete reasons: (a) so we can swap providers without shipping a new APK or iPhone app update, (b) so upstream API keys are not embedded in the client, and (c) so upstream APIs see Cloudflare's IP and not yours.</p>
-    <p><strong>Android forecast fallback.</strong> When a supported forecast cannot connect directly, the app can send the request through Fastly. The app can briefly reuse the working route before it tries the direct connection again. Fastly sees the connecting IP address, request timing and encrypted traffic. The phone encrypts the forecast request for Quiet Sky’s gateway, including the coordinates at your selected precision. Only the gateway holds the key to open it. The gateway uses the same weather service and encrypts the forecast for the phone. Each relay request omits the connecting IP from the headers sent to the gateway. Quiet Sky uses shared service counters to enforce traffic limits. The public app sends no diagnostic report about using this route or receiving the forecast.</p>
+    <p><strong>Service fallback.</strong> When a direct connection fails, Quiet Sky can use Fastly to deliver weather forecasts, alerts, air quality, location searches, radar, satellite imagery and maps. This can happen, for example, when network restrictions intended to block unauthorized streaming of LaLiga matches inadvertently affect unrelated services.</p>
+    <p>The app may temporarily continue using this route before retrying the direct connection. Fastly sees limited network information needed to deliver the service, including your connecting IP address, request timing and encrypted traffic size.</p>
+    <p>Your phone encrypts each request for Quiet Sky’s gateway, including any coordinates, search terms or map locations. Only Quiet Sky’s gateway holds the key to open it. Responses are encrypted for your phone. Fastly cannot read the contents of your requests or responses. Quiet Sky does not send diagnostic reports about fallback usage or delivery.</p>
     <p><strong>The proxy does not log requests to durable storage.</strong> Our infrastructure providers process network and security information to deliver requests and prevent abuse. See Section&nbsp;7 for retention. We do not enable Logpush, write request logs to a database, or keep an analytics view of your requests. We do not keep a user-linked history of what your device asked for.</p>
     <p><strong>The proxy does not associate requests with users</strong>, because there is no user identity to associate them with. There is no per-user or per-device API key, no cookie, and no fingerprint. Release builds may send a shared app access token so the app can talk to the Quiet Sky proxy; that token is not unique to you or your device and is not sent to weather providers.</p>
     <p>What the proxy briefly handles while processing a request:</p>
@@ -93,7 +95,7 @@
         <tr><td>SunsetHue</td><td>Broad location bucket and local date, via the Quiet Sky proxy.</td><td><a href="https://sunsethue.com/privacy">privacy</a></td></tr>
         <tr><td>RainViewer</td><td>Coordinates and radar tile request parameters, via the Quiet Sky proxy.</td><td><a href="https://www.rainviewer.com/privacy.html">privacy</a></td></tr>
         <tr><td>Protomaps / first-party basemap</td><td>First-party basemap styles and tiles served by Quiet Sky from Cloudflare R2/CDN.</td><td>First-party — covered by <a href="https://getquietsky.app/Privacy">this policy</a></td></tr>
-        <tr><td>Fastly</td><td>Optional encrypted forecast relay on supported Android versions.</td><td><a href="https://www.fastly.com/privacy">privacy</a></td></tr>
+        <tr><td>Fastly</td><td>Encrypted fallback for supported weather, location search and map requests.</td><td><a href="https://www.fastly.com/privacy">privacy</a></td></tr>
         <tr><td>Cloudflare</td><td>Quiet Sky proxy, cache, and first-party map infrastructure used to route and serve app requests.</td><td><a href="https://www.cloudflare.com/privacypolicy/">privacy</a></td></tr>
       </tbody>
     </table>
@@ -128,7 +130,7 @@
 
     <h2 id="s7">7. Data retention</h2>
     <ul>
-      <li><strong>Server side:</strong> Quiet Sky does not log requests to durable storage and does not store user-linked request histories or profiles. Cloudflare’s HTTP and security datasets for our domain have a lookback of up to 31 days. Fastly handles operational and security data under its <a href="https://www.fastly.com/privacy">privacy policy</a>. Quiet Sky has no request-log export configured on the forecast relay.</li>
+      <li><strong>Server side:</strong> Quiet Sky does not log requests to durable storage and does not store user-linked request histories or profiles. Cloudflare’s HTTP and security datasets for our domain have a lookback of up to 31 days. Fastly handles operational and security data under its <a href="https://www.fastly.com/privacy">privacy policy</a>. Quiet Sky has no request-log export configured on the service relay.</li>
       <li><strong>Device side:</strong> Your saved locations, preferences, and last-known forecast cache stay on your device until you clear app data or uninstall. Recent request receipts remain in device app-private storage for about 7 days before automatic deletion.</li>
     </ul>
 
@@ -150,7 +152,7 @@
       <li><strong>We don't claim to be GDPR/CCPA "compliant" as a marketing checkmark.</strong> We designed around not collecting data.</li>
       <li><strong>Cloudflare is a US company</strong> subject to US legal process. Quiet Sky does not keep user-linked request logs to hand over. Each infrastructure provider handles legal requests for its own records.</li>
       <li><strong>The privacy core of the Quiet Sky proxy is open source.</strong> You do not have to take our word for the identity-stripping claim — the public repo shows the proxy boundary and includes runnable privacy-invariant tests: <a href="https://github.com/NW-Hiker-Skier/quietsky-privacy-proxy">github.com/NW-Hiker-Skier/quietsky-privacy-proxy</a>. Provider-specific integration recipes and API credentials are withheld, but the privacy-relevant proxy core is public.</li>
-      <li><strong>The proxy proxies.</strong> It is not a VPN, Tor, or a mixnet&nbsp;— it forwards requests over HTTPS. Your connection ends at Cloudflare on the direct route or Fastly on the Android fallback route.</li>
+      <li><strong>The proxy proxies.</strong> It is not a VPN, Tor, or a mixnet&nbsp;— it forwards requests over HTTPS. Your connection ends at Cloudflare on the direct route or Fastly on the fallback route.</li>
     </ul>
 
     <h2 id="s12">12. Contact</h2>
