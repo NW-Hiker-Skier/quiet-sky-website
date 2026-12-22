@@ -13,3 +13,13 @@ test('Direct discovery uses the common download page and independent signer refe
   assert.equal(pin.length, 2);
   assert.match(pin[1], /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/);
 });
+
+test('all product footers lead to Direct after Features and Privacy', () => {
+  for (const name of ['index.html','press.html','Story.html','Terms.html','Privacy.html']) {
+    const html = readFileSync(new URL('../'+name, import.meta.url), 'utf8');
+    const product = html.split('<footer').at(-1).split('<h5>Product</h5>')[1].split('</div>')[0];
+    const links = [...product.matchAll(/<a [^>]*>([^<]*)<\/a>/g)].map(m => m[1]);
+    assert.deepEqual(links, ['Features', name === 'index.html' || name === 'press.html' ? 'Privacy' : 'Privacy proof', 'Direct for GrapheneOS'],name);
+    assert.ok(product.includes('href="https://downloads.getquietsky.app/" rel="noreferrer"'),name);
+  }
+});
